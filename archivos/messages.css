@@ -1,0 +1,268 @@
+:root {
+  --bg-app: #efedf4;
+  --bg-card: #f7f6fb;
+  --border: #d7d3df;
+  --text: #1e1b2b;
+  --muted: #7f7a93;
+  --accent: #7c3aed;
+  --accent-2: #a855f7;
+  --success-bg: #dff0e3;
+  --success-text: #2f7150;
+  --danger-bg: #f35a86;
+  --danger-text: #ffffff;
+  --sidebar-grad: linear-gradient(180deg, #651fff 0%, #361585 100%);
+}
+
+/* ---------------- BASE ---------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-app);
+  color: var(--text);
+}
+
+/* ---------------- LAYOUT ---------------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+
+  background: var(--sidebar-grad);
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 18px;
+}
+
+.menu {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-item {
+  color: rgba(255, 255, 255, 0.93);
+  text-decoration: none;
+
+  padding: 13px 12px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu-item.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.theme-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+}
+
+/* ---------------- MAIN ---------------- */
+
+.main {
+  flex: 1;
+  padding: 20px 25px;
+}
+
+/* ---------------- TOPBAR ---------------- */
+
+.topbar-card {
+  height: 3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-user img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #c8c2d4;
+}
+
+/* ---------------- CHAT LAYOUT ---------------- */
+
+.chat-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  height: calc(100vh - 120px);
+}
+
+/* ---------------- LISTA ESTUDIANTES ---------------- */
+
+.chat-list {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.search {
+  background: #eceaf4;
+  border-radius: 20px;
+  padding: 10px 16px;
+  border: none;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.chat-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+.chat-item:hover {
+  background: #eceaf4;
+}
+
+.chat-item.active {
+  background: #eceaf4;
+  border-left: 4px solid var(--accent);
+}
+
+/* ---------------- AVATAR ---------------- */
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+}
+
+/* ---------------- CHAT BOX ---------------- */
+
+.chat-box {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* ---------------- MENSAJES ---------------- */
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.bubble {
+  max-width: 65%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.incoming {
+  background: #eceaf4;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.outgoing {
+  background: var(--accent);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.chat-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.chat-footer input {
+  border-radius: 20px;
+  border: none;
+  background: #eceaf4;
+  padding: 10px 16px;
+  flex: 1;
+}
+
+.send-btn {
+  border-radius: 20px;
+  padding: 8px 18px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+/* ---------------- DARK MODE ---------------- */
+
+body[data-theme="dark"] {
+  --bg-app: #19162a;
+  --bg-card: #221e36;
+  --border: #3a3555;
+  --text: #f4f3f9;
+}
+
+body[data-theme="dark"] .search,
+body[data-theme="dark"] .chat-item:hover,
+body[data-theme="dark"] .incoming,
+body[data-theme="dark"] .chat-footer input {
+  background: #2d2848;
+}

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard TL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" href="./../../css/dashboardTL.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="logo d-flex justify-content-center align-items-center">
+        <img
+          class="rounded-3"
+          src="./assets/logo.png"
+          alt="logo"
+          style="width: 9rem; height: 9rem; margin-bottom: 3rem"
+        />
+      </div>
+
+        <nav class="menu">
+          <a class="menu-item active" href="#">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
+          <a class="menu-item" href="./AssignmentTimeline.html">
+            <i class="fa-solid fa-user"></i>
+            Assignment Timeline
+          </a>
+          
+          <a class="menu-item" href="./messages.html">
+            <i class="fa-solid fa-square-caret-down"></i>
+            Messages
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <label class="theme-toggle" for="themeToggle">
+            <span><i class="fa-solid fa-moon"></i> Dark mode</span>
+            <input id="themeToggle" type="checkbox" />
+          </label>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar-card">
+          <strong>NAME TL</strong>
+          <div class="topbar-user">
+            <span>NAME TL</span>
+            <i class="fa-solid fa-bell"></i>
+            <img
+              src="https://i.pravatar.cc/100?img=12"
+              alt="Avatar TL"
+              width="38"
+              height="38"
+            />
+          </div>
+        </header>
+
+        <section class="clan-grid">
+          <article class="clan-card">
+            <h3>Turing</h3>
+            <p>40%</p>
+            <div class="clan-track"><span style="width: 40%"></span></div>
+          </article>
+          <article class="clan-card">
+            <h3>McCarthy</h3>
+            <p>40%</p>
+            <div class="clan-track"><span style="width: 40%"></span></div>
+          </article>
+          <article class="clan-card">
+            <h3>Tesla</h3>
+            <p>40%</p>
+            <div class="clan-track"><span style="width: 40%"></span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="left-column">
+            <article class="card-shell">
+              <div class="filters">
+                <button class="chip">Autonomy</button>
+                <button class="chip active">Performance</button>
+                <button class="chip">Skills</button>
+                <button class="chip">Coders at risk</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="table coder-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Name Coder</th>
+                      <th>Current Module</th>
+                      <th>Progress</th>
+                      <th>Status</th>
+                      <th>Last Activity</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coderTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card-shell3">
+              <div class="chart-title">Last 7 Days</div>
+              <div class="trend-layout">
+                <div class="line-chart">
+                  <svg viewBox="0 0 520 170" preserveAspectRatio="none">
+                    <line x1="0" y1="35" x2="520" y2="35" class="grid-line" />
+                    <line x1="0" y1="75" x2="520" y2="75" class="grid-line" />
+                    <line x1="0" y1="115" x2="520" y2="115" class="grid-line" />
+                    <line x1="0" y1="155" x2="520" y2="155" class="grid-line" />
+                    <polyline
+                      points="0,80 104,34 208,88 312,73 416,95 520,58"
+                      class="line-purple"
+                    />
+                    <polyline
+                      points="0,105 104,128 208,116 312,88 416,101 520,117"
+                      class="line-blue"
+                    />
+                  </svg>
+                  <div class="line-labels">
+                    <span>S</span>
+                    <span>M</span>
+                    <span>M</span>
+                    <span>T</span>
+                    <span>W</span>
+                  </div>
+                </div>
+
+                <div class="gauge-list">
+                  <div class="gauge" style="--value: 86">
+                    <div class="gauge-value">86%</div>
+                    <div class="gauge-label">Autonomy</div>
+                  </div>
+                  <div class="gauge" style="--value: 74">
+                    <div class="gauge-value">74%</div>
+                    <div class="gauge-label">Skills</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-shell4 risk-card">
+              <div class="chart-title">Coders at Risk</div>
+              <div class="risk-layout">
+                <div class="risk-lines">
+                  <div class="risk-grid"></div>
+                  <div class="risk-days">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span
+                    ><span>F</span>
+                  </div>
+                </div>
+                <div class="bars">
+                  <span style="height: 12%"></span>
+                  <span style="height: 20%"></span>
+                  <span style="height: 33%"></span>
+                  <span style="height: 52%"></span>
+                  <span style="height: 16%"></span>
+                  <span style="height: 12%"></span>
+                  <span style="height: 35%"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="profile-panel card-shell2">
+            <h5>INFORMACION CODER</h5>
+            <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+            <h4 id="profileName">Coder Name</h4>
+            <div class="profile-actions">
+              <i class="fa-regular fa-message"></i>
+              <i class="fa-solid fa-phone"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <p id="profileDesc">
+              Student in programming training that develops skills in logic and
+              problem solving.
+            </p>
+            <p><strong>Clan:</strong> <span id="profileClan">-</span></p>
+            <p><strong>GitHub:</strong> <span id="profileGithub">-</span></p>
+            <p><strong>Quality code:</strong> <span id="profileQuality">-</span></p>
+            <button class="btn-report" id="btnReport" type="button">
+              Generate report - pdf
+            </button>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./../../js/tl/dashboard.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+  </body>
+</html>
+
+

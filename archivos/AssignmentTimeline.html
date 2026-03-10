@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment Timeline TL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./../../css/AssignmentTimeline.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo d-flex justify-content-center align-items-center">
+        <img
+          class="rounded-3"
+          src="./assets/logo.png"
+          alt="logo"
+          style="width: 9rem; height: 9rem; margin-bottom: 3rem"
+        />
+      </div>
+
+        <nav class="menu">
+          <a class="menu-item" href="./dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
+          <a class="menu-item active" href="./AssignmentTimeline.html">
+            <i class="fa-solid fa-user"></i>
+            Assignment Timeline
+          </a>
+          
+          <a class="menu-item" href="./messages.html">
+            <i class="fa-solid fa-square-caret-down"></i>
+            Messages
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <label class="theme-toggle" for="themeToggle">
+            <span><i class="fa-solid fa-moon"></i> Dark mode</span>
+            <input id="themeToggle" type="checkbox" />
+          </label>
+        </div>
+      </aside>
+
+    <!-- Main -->
+    <main class="main-area">
+      <!-- Topbar -->
+      <header class="topbar-card">
+          <strong>NAME TL</strong>
+          <div class="topbar-user">
+            <span>NAME TL</span>
+            <i class="fa-solid fa-bell"></i>
+            <img
+              src="https://i.pravatar.cc/100?img=12"
+              alt="Avatar TL"
+              width="38"
+              height="38"
+            />
+          </div>
+        </header>
+
+      <!-- Header -->
+      <div
+        class="d-flex justify-content-evenly align-items-center gap-3 mb-3 mounth section_mounth"
+      >
+        <h2 class="mb-0">My Activities</h2>
+        <span class="active" data-month="January">January</span>
+        <span data-month="February">February</span>
+        <span data-month="March">March</span>
+        <span data-month="April">April</span>
+        <span data-month="May">May</span>
+        <span data-month="June">June</span>
+        <span data-month="July">July</span>
+        <span data-month="August">August</span>
+        <span data-month="September">September</span>
+        <span data-month="October">October</span>
+        <span data-month="November">November</span>
+        <span data-month="December">December</span>
+      </div>
+      <hr />
+
+      <!-- Content -->
+      <div class="row mt-4">
+        <!-- Weeks -->
+        <div class="col-md-3 weeks-content">
+          <h4>Weeks</h4>
+
+          <div class="week-item" data-week="1">Work Week 1</div>
+          <div class="week-item" data-week="2">Work Week 2</div>
+          <div class="week-item" data-week="3">Work Week 3</div>
+          <div class="week-item" data-week="4">Work Week 4</div>
+        </div>
+
+        <!-- Projects -->
+        <div class="col-md-9">
+          <h4>Projects</h4>
+
+          <div id="projectsContainer"></div>
+        </div>
+      </div>
+    </main>
+    </div>
+    <!-- ------------------ CHANGE MOD ----------------- -->
+    
+    <script src="./../../js/tl/assignmentTimeline.js"></script>
+  </body>
+</html>

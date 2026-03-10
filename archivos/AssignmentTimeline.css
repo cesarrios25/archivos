@@ -1,0 +1,216 @@
+:root {
+  --bg-app: #efedf4;
+  --bg-card: #f7f6fb;
+  --border: #d7d3df;
+  --text: #1e1b2b;
+  --muted: #7f7a93;
+  --accent: #7c3aed;
+  --accent-2: #a855f7;
+  --success-bg: #dff0e3;
+  --success-text: #2f7150;
+  --danger-bg: #f35a86;
+  --danger-text: #ffffff;
+  --sidebar-grad: linear-gradient(180deg, #651fff 0%, #361585 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background: var(--bg-app);
+}
+
+/* ---------------- LAYOUT ---------------- */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: var(--sidebar-grad);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px;
+}
+
+.menu {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-item {
+  color: rgba(255, 255, 255, 0.93);
+  text-decoration: none;
+  padding: 13px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu-item.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.theme-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+}
+
+/* ---------------- MAIN ---------------- */
+
+.main-area {
+  flex: 1;
+  padding: 22px;
+  max-width: calc(100vw - 240px);
+}
+
+/* ---------------- TOPBAR ---------------- */
+
+.topbar-card {
+  height: 3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-user img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #c8c2d4;
+}
+
+/* ---------------- MONTH SECTION ---------------- */
+
+.section_mounth {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.mounth span {
+  cursor: pointer;
+}
+
+.mounth span:hover {
+  padding: .4rem;
+  border-radius: .7rem;
+}
+
+.mounth span.active {
+  background: rgba(0,0,0,0.1);
+  padding: .4rem;
+  border-radius: .7rem;
+}
+
+/* ---------------- WEEKS ---------------- */
+
+.weeks-content {
+  color: var(--text);
+}
+
+.week-item {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: 0.2s;
+}
+
+.week-item:hover {
+  background: rgba(128,128,128,0.15);
+}
+
+.active-week {
+  background: var(--accent);
+  color: white;
+}
+
+/* ---------------- PROJECT CARD ---------------- */
+
+.project-card {
+  border-radius: 22px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+/* ---------------- BADGE ---------------- */
+
+.badge-custom {
+  background: var(--accent);
+  color: white;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* ---------------- DARK MODE ---------------- */
+
+body[data-theme="dark"] {
+  --bg-app: #19162a;
+  --bg-card: #221e36;
+  --border: #3a3555;
+  --text: #f4f3f9;
+  --muted: #c8c5d6;
+}
+
+body[data-theme="dark"] {
+  color: white;
+}
+
+body[data-theme="dark"] .mounth span.active {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 900px) {
+
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .main-area {
+    max-width: 100%;
+    padding: 14px;
+  }
+
+}
